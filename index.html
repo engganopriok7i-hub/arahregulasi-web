@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Katalog publik Arah Regulasi, informasi regulasi Indonesia berdasarkan topik dan pencarian.">
+<title>Arah Regulasi · Katalog Publik</title>
+<link rel="stylesheet" href="./assets/site.css">
+<script src="./assets/site.js" defer></script>
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a class="brand" href="./" aria-label="Beranda Arah Regulasi"><span class="brand-mark">AR</span><span>Arah Regulasi</span></a><nav aria-label="Menu utama"><a href="#topik">Topik</a><a href="#katalog">Regulasi</a><a href="#tentang">Tentang</a></nav><span class="header-tag">Katalog publik</span></div></header>
+<main>
+<section class="hero"><div class="container hero-content"><span class="eyebrow">PORTAL INFORMASI REGULASI INDONESIA</span><h1>Temukan regulasi.<br><em>Pahami lebih mudah.</em></h1><p>Jelajahi regulasi yang telah dipublikasikan dari sistem pengelolaan Arah Regulasi. Data diperbarui melalui ekspor backend pengelola.</p><div class="search-area"><label class="sr-only" for="search-input">Cari regulasi</label><input id="search-input" type="search" autocomplete="off" maxlength="160" placeholder="Cari judul, nomor, tahun, ringkasan, atau cuplikan OCR..."><button id="search-button" type="button">Cari Regulasi</button></div><p id="export-date" class="export-date">Memuat data katalog...</p></div></section>
+<div class="container highlights" aria-label="Statistik katalog"><div class="highlight"><strong id="stat-docs">—</strong><span>Regulasi publik</span></div><div class="highlight"><strong id="stat-topics">—</strong><span>Topik regulasi</span></div><div class="highlight"><strong id="stat-pdf">—</strong><span>PDF tercatat di backend</span></div></div>
+<section class="container section" id="topik"><div class="section-heading"><div><small>JELAJAHI KATEGORI</small><h2>Topik Regulasi</h2><p>Pilih topik untuk menyaring daftar regulasi.</p></div><button id="clear-topic" class="text-button" type="button" hidden>Tampilkan semua</button></div><div id="topics" class="topics"><p>Memuat topik...</p></div></section>
+<section class="section alt" id="katalog"><div class="container"><div class="section-heading"><div><small>DATA REGULASI TERPUBLIKASI</small><h2>Katalog Regulasi</h2><p>Data ini merupakan snapshot dari backend terakhir kali disinkronkan.</p></div><span class="count" id="result-count">Memuat...</span></div><div class="filter-row"><label for="query" class="sr-only">Cari dalam daftar</label><input id="query" type="search" placeholder="Cari judul, instansi, tahun, ringkasan..." maxlength="160"><select id="year" aria-label="Filter tahun"><option value="">Semua tahun</option></select></div><div id="results" class="results"><p>Memuat data...</p></div><div class="paging"><button id="more" type="button" hidden>Tampilkan lebih banyak</button></div></div></section>
+<section class="container section" id="detail" hidden><button type="button" class="text-button" id="close-detail">← Kembali ke daftar</button><article class="detail-card"><div class="eyebrow-dark">DETAIL REGULASI</div><h2 id="detail-title"></h2><div class="detail-meta" id="detail-meta"></div><h3>Ringkasan</h3><p id="detail-summary"></p><h3>Dokumen</h3><p id="detail-pdf-note"></p><div id="detail-links"></div><p class="disclaimer">Informasi katalog bukan pengganti dokumen hukum resmi. Verifikasi kembali isi, keberlakuan, dan perubahan pada sumber resmi.</p></article></section>
+<section id="tentang" class="container section"><div class="section-heading"><div><small>TENTANG KATALOG</small><h2>Data dari backend Arah Regulasi</h2></div></div><p>Dokumen dan metadata di sini berasal dari versi regulasi yang disetujui untuk publik. Pengelolaan data, unggahan PDF, OCR, serta pembuatan ringkasan tetap dilakukan pada sistem Laravel pengelola.</p><p class="disclaimer">Website GitHub Pages ini tidak menjalankan login, pembayaran, unggahan, atau percakapan AI Novara. Tautan PDF hanya muncul bila sudah ditetapkan sebagai tautan publik yang dapat diakses.</p></section>
+</main>
+<footer><div class="container footer-inner"><strong>Arah Regulasi</strong><span>© <span id="current-year">2026</span> · Katalog publik statis · Data diperbarui melalui sinkronisasi</span></div></footer>
+</body></html>
