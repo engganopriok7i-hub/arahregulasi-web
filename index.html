@@ -1,23 +1,90 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<meta name="description" content="Katalog publik Arah Regulasi, informasi regulasi Indonesia berdasarkan topik dan pencarian.">
-<title>Arah Regulasi · Katalog Publik</title>
-<link rel="stylesheet" href="./assets/site.css">
-<script src="./assets/site.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d3d8f">
+  <meta name="description" content="Arah Regulasi — katalog publik regulasi Indonesia. Jelajahi topik regulasi, baca ringkasan dan cari metadata regulasi yang telah diterbitkan.">
+  <title>Arah Regulasi — Pusat Informasi Regulasi</title>
+  <link rel="stylesheet" href="./assets/site.css">
+  <script defer src="./assets/site.js"></script>
 </head>
 <body>
-<header class="site-header"><div class="container header-inner"><a class="brand" href="./" aria-label="Beranda Arah Regulasi"><span class="brand-mark">AR</span><span>Arah Regulasi</span></a><nav aria-label="Menu utama"><a href="#topik">Topik</a><a href="#katalog">Regulasi</a><a href="#tentang">Tentang</a></nav><span class="header-tag">Katalog publik</span></div></header>
-<main>
-<section class="hero"><div class="container hero-content"><span class="eyebrow">PORTAL INFORMASI REGULASI INDONESIA</span><h1>Temukan regulasi.<br><em>Pahami lebih mudah.</em></h1><p>Jelajahi regulasi yang telah dipublikasikan dari sistem pengelolaan Arah Regulasi. Data diperbarui melalui ekspor backend pengelola.</p><div class="search-area"><label class="sr-only" for="search-input">Cari regulasi</label><input id="search-input" type="search" autocomplete="off" maxlength="160" placeholder="Cari judul, nomor, tahun, ringkasan, atau cuplikan OCR..."><button id="search-button" type="button">Cari Regulasi</button></div><p id="export-date" class="export-date">Memuat data katalog...</p></div></section>
-<div class="container highlights" aria-label="Statistik katalog"><div class="highlight"><strong id="stat-docs">—</strong><span>Regulasi publik</span></div><div class="highlight"><strong id="stat-topics">—</strong><span>Topik regulasi</span></div><div class="highlight"><strong id="stat-pdf">—</strong><span>PDF tercatat di backend</span></div></div>
-<section class="container section" id="topik"><div class="section-heading"><div><small>JELAJAHI KATEGORI</small><h2>Topik Regulasi</h2><p>Pilih topik untuk menyaring daftar regulasi.</p></div><button id="clear-topic" class="text-button" type="button" hidden>Tampilkan semua</button></div><div id="topics" class="topics"><p>Memuat topik...</p></div></section>
-<section class="section alt" id="katalog"><div class="container"><div class="section-heading"><div><small>DATA REGULASI TERPUBLIKASI</small><h2>Katalog Regulasi</h2><p>Data ini merupakan snapshot dari backend terakhir kali disinkronkan.</p></div><span class="count" id="result-count">Memuat...</span></div><div class="filter-row"><label for="query" class="sr-only">Cari dalam daftar</label><input id="query" type="search" placeholder="Cari judul, instansi, tahun, ringkasan..." maxlength="160"><select id="year" aria-label="Filter tahun"><option value="">Semua tahun</option></select></div><div id="results" class="results"><p>Memuat data...</p></div><div class="paging"><button id="more" type="button" hidden>Tampilkan lebih banyak</button></div></div></section>
-<section class="container section" id="detail" hidden><button type="button" class="text-button" id="close-detail">← Kembali ke daftar</button><article class="detail-card"><div class="eyebrow-dark">DETAIL REGULASI</div><h2 id="detail-title"></h2><div class="detail-meta" id="detail-meta"></div><h3>Ringkasan</h3><p id="detail-summary"></p><h3>Dokumen</h3><p id="detail-pdf-note"></p><div id="detail-links"></div><p class="disclaimer">Informasi katalog bukan pengganti dokumen hukum resmi. Verifikasi kembali isi, keberlakuan, dan perubahan pada sumber resmi.</p></article></section>
-<section id="tentang" class="container section"><div class="section-heading"><div><small>TENTANG KATALOG</small><h2>Data dari backend Arah Regulasi</h2></div></div><p>Dokumen dan metadata di sini berasal dari versi regulasi yang disetujui untuk publik. Pengelolaan data, unggahan PDF, OCR, serta pembuatan ringkasan tetap dilakukan pada sistem Laravel pengelola.</p><p class="disclaimer">Website GitHub Pages ini tidak menjalankan login, pembayaran, unggahan, atau percakapan AI Novara. Tautan PDF hanya muncul bila sudah ditetapkan sebagai tautan publik yang dapat diakses.</p></section>
+<a class="skip-link" href="#main">Langsung ke konten</a>
+<header class="site-header">
+ <div class="header-shell">
+  <a class="brand" href="#beranda" aria-label="Beranda Arah Regulasi">
+   <img id="official-logo" src="./assets/logo-screenshot-fallback.png" alt="Arah Regulasi — Pusat Informasi Regulasi" width="165" height="40">
+  </a>
+  <button id="menu-toggle" class="menu-toggle" aria-label="Buka navigasi" aria-controls="site-nav" aria-expanded="false" type="button"><span class="hamburger">☰</span></button>
+  <nav id="site-nav" class="site-nav" aria-label="Navigasi utama">
+   <a href="#beranda" data-nav="beranda" class="active">Beranda</a>
+   <a href="#topik" data-nav="topik">Topik Regulasi</a>
+   <a href="#hierarki" data-nav="hierarki">Hierarki Regulasi</a>
+   <a href="#terbaru" data-nav="terbaru">Regulasi Terbaru</a>
+   <a href="#paket-akses" data-nav="paket-akses">Paket Akses</a>
+   <a href="#konsultasi" data-nav="konsultasi">Konsultasi</a>
+   <a href="#tentang" data-nav="tentang">Tentang</a>
+  </nav>
+  <form class="header-search" id="header-search" role="search">
+   <span class="search-icon" aria-hidden="true">⌕</span>
+   <label class="sr-only" for="header-query">Cari regulasi</label>
+   <input id="header-query" type="search" maxlength="160" placeholder="Cari regulasi..." autocomplete="off">
+   <button aria-label="Cari regulasi" type="submit">→</button>
+  </form>
+  <span class="header-status" title="Katalog publik, tanpa login">Publik</span>
+ </div>
+</header>
+<main id="main" tabindex="-1">
+ <section id="view-beranda" class="page-view" data-page="beranda">
+  <section class="home-hero">
+   <div class="home-hero-image" aria-hidden="true"></div><div class="home-hero-shade" aria-hidden="true"></div>
+   <div class="hero-content"><span class="hero-eyebrow">PUSAT INFORMASI REGULASI INDONESIA</span>
+    <h1>Temukan aturan.<span>Pahami konteksnya.</span></h1>
+    <p>Satu pintu untuk menelusuri regulasi berdasarkan kata kunci, parameter spesifik, atau sektor kegiatan. Hasil pencarian mencakup judul, metadata, dan cuplikan teks OCR yang sudah dipublikasikan.</p>
+    <div class="hero-actions"><a href="#paket-akses" class="btn btn-primary">Lihat Paket Akses <span>→</span></a><a href="#katalog" class="btn btn-white">Jelajahi Regulasi</a></div>
+   </div>
+  </section>
+  <section class="search-lanes page-container" aria-label="Cara menjelajah regulasi">
+   <div class="search-lane"><div class="lane-title"><span class="step-num">01</span><span class="lane-icon" data-icon="search"></span><div><strong>Pencarian Regulasi</strong><small>Kata kunci, nomor, tahun, status, instansi, topik, dan isi OCR</small></div></div>
+    <form id="hero-search" class="lane-form" role="search"><label class="sr-only" for="hero-query">Cari katalog regulasi</label><input id="hero-query" placeholder="Cari judul, nomor, instansi, tahun, topik, atau isi dokumen..." maxlength="160"><button type="submit">Cari Regulasi <span>→</span></button></form>
+   </div>
+   <a href="#topik" class="search-lane lane-link"><div class="lane-title"><span class="step-num">02</span><span class="lane-icon" data-icon="book"></span><div><strong>Cari berdasarkan Topik</strong><small>Jelajahi berdasarkan sektor kegiatan · <span id="lane-topic-count">16</span> topik</small></div></div><span class="lane-link-bottom">Lihat Semua Topik <b>→</b></span></a>
+  </section>
+  <section class="section page-container" id="home-hierarki"><div class="section-head"><div><h2>Hierarki Regulasi</h2><p>Jelajahi regulasi berdasarkan jenis peraturan perundang-undangan.</p></div><a href="#hierarki" class="section-all">Lihat Semua Hierarki →</a></div>
+   <div class="hierarchy-preview" id="home-hierarchy-cards"></div>
+  </section>
+  <section class="section page-container" id="home-stats"><div class="section-head"><div><h2>Arah Regulasi dalam Angka</h2><p>Ringkasan katalog dari hasil sinkronisasi backend.</p></div></div><div class="stats-grid">
+   <div class="stat-card"><span class="stat-icon" data-icon="file"></span><strong id="stat-docs">—</strong><small>Regulasi publik</small></div>
+   <div class="stat-card"><span class="stat-icon" data-icon="grid"></span><strong id="stat-topics">—</strong><small>Topik regulasi</small></div>
+   <div class="stat-card"><span class="stat-icon" data-icon="file"></span><strong id="stat-pdf">—</strong><small>PDF tercatat di backend</small></div>
+   <div class="stat-card"><span class="stat-icon" data-icon="search"></span><strong id="stat-ocr">—</strong><small>Dokumen dengan cuplikan OCR</small></div>
+  </div></section>
+  <section class="section soft-section"><div class="page-container"><div class="section-head"><div><h2>Topik Regulasi</h2><p>Pilih kategori untuk menemukan regulasi berdasarkan sektor.</p></div><a href="#topik" class="section-all">Lihat Selengkapnya →</a></div><div class="home-topics" id="home-topic-cards"></div></div></section>
+  <section class="section page-container"><div class="section-head"><div><h2>Regulasi dalam Katalog</h2><p>Beberapa regulasi dengan tahun terbaru dalam snapshot publik.</p></div><a href="#terbaru" class="section-all">Lihat Semua →</a></div><div id="home-recent" class="recent-grid"></div></section>
+  <section class="section plans-teaser"><div class="page-container"><div class="section-head"><div><h2>Paket Akses Arah Regulasi</h2><p>Bandingkan fitur yang tersedia di sistem utama.</p></div><a href="#paket-akses" class="section-all">Bandingkan Paket →</a></div><div id="home-plans" class="plan-grid plan-grid-home"></div></div></section>
+ </section>
+ <section id="view-topik" class="page-view" data-page="topik" hidden>
+   <div class="topic-layout"><aside class="sector-panel"><div class="sector-heading"><span data-icon="grid"></span><strong>Kategori Sektor</strong></div><nav id="topic-sidebar" aria-label="Daftar kategori sektor"></nav></aside>
+    <div class="topic-content"><form id="topic-search" class="wide-search"><span data-icon="search"></span><label class="sr-only" for="topic-query">Cari topik regulasi</label><input id="topic-query" type="search" placeholder="Cari topik regulasi..." maxlength="120"><button type="submit" aria-label="Cari topik">→</button></form>
+     <div class="topic-grid" id="topic-cards"></div><p class="muted" id="topic-empty" hidden>Tidak ada topik yang cocok.</p>
+    </div>
+   </div>
+ </section>
+ <section id="view-hierarki" class="page-view" data-page="hierarki" hidden><div class="page-container section"><div class="section-head"><div><p class="kicker">JELAJAHI JENIS PERATURAN</p><h2>Hierarki Regulasi</h2><p>Pengelompokan berdasarkan jenis dokumen dalam snapshot publik.</p></div></div><div class="hierarchy-grid" id="hierarchy-cards"></div><p class="fine-print">Pengelompokan ini berasal dari metadata dokumen, bukan pengujian kedudukan hukum setiap peraturan. Untuk pemeringkatan hukum, lihat naskah dan ketentuan resmi.</p></div></section>
+ <section id="view-terbaru" class="page-view" data-page="terbaru" hidden><div class="page-container section"><div class="section-head"><div><p class="kicker">DATA TERBARU BERDASARKAN TAHUN</p><h2>Regulasi Terbaru</h2><p>Urutan berdasarkan tahun yang tersedia pada katalog; tanggal penerbitan snapshot tidak dicantumkan sebagai tanggal pengundangan.</p></div></div><div id="latest-results" class="results-grid"></div><div class="page-more"><button id="latest-more" type="button" class="btn btn-outline">Tampilkan lebih banyak</button></div></div></section>
+ <section id="view-katalog" class="page-view" data-page="katalog" hidden><div class="page-container section"><div class="section-head"><div><p class="kicker">KATALOG REGULASI PUBLIK</p><h2>Telusuri Regulasi</h2><p>Pencarian judul, nomor, tahun, instansi, topik, ringkasan, dan cuplikan OCR.</p></div><span class="count-pill" id="result-count">Memuat data...</span></div>
+  <div class="catalog-layout"><aside class="filter-panel"><strong>Filter Regulasi</strong><label for="catalog-topic">Topik regulasi</label><select id="catalog-topic"><option value="">Semua topik</option></select><label for="catalog-year">Tahun</label><select id="catalog-year"><option value="">Semua tahun</option></select><button id="clear-filters" type="button" class="btn btn-outline btn-full">Reset filter</button></aside>
+   <div class="catalog-results"><form id="catalog-search" class="wide-search"><span data-icon="search"></span><label class="sr-only" for="catalog-query">Kata kunci</label><input id="catalog-query" type="search" placeholder="Cari regulasi..." maxlength="160"><button type="submit" aria-label="Jalankan pencarian">→</button></form><div id="catalog-results" class="results-grid"></div><div class="page-more"><button id="catalog-more" type="button" class="btn btn-outline">Tampilkan lebih banyak</button></div></div>
+  </div>
+ </div></section>
+ <section id="view-detail" class="page-view" data-page="detail" hidden><div class="page-container section"><button id="detail-back" class="back-button" type="button">← Kembali ke daftar regulasi</button><article class="detail-card"><div class="kicker">DETAIL REGULASI</div><h1 id="detail-title"></h1><div class="detail-meta" id="detail-meta"></div><div class="detail-columns"><div><section class="detail-section"><h3>Informasi Regulasi</h3><div class="metadata-list" id="detail-fields"></div></section><section class="detail-section"><h3>Ringkasan Regulasi</h3><p id="detail-summary" class="summary-text"></p></section><section class="detail-section"><h3>Teks pencarian OCR</h3><p id="detail-ocr" class="summary-text"></p></section></div><aside class="detail-side"><h3>Dokumen Regulasi</h3><div class="pdf-note" id="detail-pdf-note"></div><div id="detail-links" class="detail-links"></div><p class="fine-print">Katalog ini informatif. Periksa dokumen hukum resmi dan status perubahannya pada sumber berwenang.</p></aside></div></article></div></section>
+ <section id="view-paket-akses" class="page-view" data-page="paket-akses" hidden><div class="pricing-surface"><div class="page-container"><div class="pricing-heading"><h1>Paket Akses Arah Regulasi</h1><p>Pilih paket sesuai kebutuhan untuk mengakses regulasi, ringkasan, dan konsultasi dengan Novara.</p></div><div class="mode-grid"><div class="mode-card"><span class="mode-icon" data-icon="chat"></span><div><strong>Mode Ringkas</strong><small>Jawaban singkat dan inti pembahasan regulasi.</small></div></div><div class="mode-card"><span class="mode-icon" data-icon="file"></span><div><strong>Mode Detail</strong><small>Penjelasan ketentuan dan dasar regulasinya.</small></div></div><div class="mode-card"><span class="mode-icon" data-icon="chart"></span><div><strong>Mode Analisis</strong><small>Ulasan penerapan regulasi berdasarkan kondisi pengguna.</small></div></div></div><div id="pricing-cards" class="plan-grid"></div><p class="pricing-disclaimer">Informasi paket adalah tampilan katalog. Pendaftaran, pembayaran, dan layanan AI hanya tersedia melalui backend yang dioperasikan secara terpisah.</p></div></div></section>
+ <section id="view-konsultasi" class="page-view" data-page="konsultasi" hidden><div class="page-container section"><div class="section-head"><div><p class="kicker">REKAN ASISTEN REGULASI ANDA</p><h2>Konsultasi Novara</h2><p>Asisten untuk memahami regulasi dengan pilihan jawaban Ringkas, Detail, dan Analisis.</p></div></div><div class="consultation-layout"><div class="consultation-intro"><div class="consultation-head"><span class="novara-avatar"><img src="./assets/novara-avatar.png" alt="" width="52" height="52"></span><div><h3>Novara</h3><p>Rekan Asisten Regulasi Anda</p></div></div><p>Pada website GitHub Pages ini, sesi konsultasi belum terhubung karena backend Laravel dan layanan AI tidak berjalan di GitHub Pages.</p><p class="notice-info">Anda tetap dapat mencari judul, ringkasan, dan cuplikan OCR dari katalog yang telah diekspor, tanpa menggunakan AI.</p><a href="#katalog" class="btn btn-primary">Cari Regulasi →</a></div><div class="consultation-steps"><div><strong>Ringkas</strong><span>Pahami inti jawabannya dengan cepat.</span></div><div><strong>Detail</strong><span>Pelajari ketentuan beserta dasar regulasinya.</span></div><div><strong>Analisis</strong><span>Telaah penerapan regulasi sesuai kondisi Anda.</span></div></div></div></div></section>
+ <section id="view-tentang" class="page-view" data-page="tentang" hidden><div class="page-container section"><p class="kicker">TENTANG ARAH REGULASI</p><h2>Pusat Informasi Regulasi Indonesia</h2><div class="about-card"><h3>Menemukan regulasi dengan lebih mudah</h3><p>Arah Regulasi membantu penelusuran regulasi melalui topik, judul, instansi, ringkasan, dan teks OCR yang sudah tersedia dalam katalog publik.</p><p>Halaman publik ini menggunakan snapshot dari backend Laravel. Pengelolaan regulasi, pengunggahan PDF, proses OCR, dan ringkasan tetap dilakukan di sistem pengelola.</p><p id="snapshot-time">Data publik akan muncul setelah katalog dimuat.</p><div class="notice-info">PDF hanya dapat dibuka apabila sudah memiliki tautan publik yang telah disetujui. Login pengguna, pembayaran, dan AI Novara interaktif tidak tersedia pada GitHub Pages.</div></div></div></section>
 </main>
-<footer><div class="container footer-inner"><strong>Arah Regulasi</strong><span>© <span id="current-year">2026</span> · Katalog publik statis · Data diperbarui melalui sinkronisasi</span></div></footer>
-</body></html>
+<footer class="site-footer"><div class="page-container footer-grid"><div><div class="footer-brand">Arah Regulasi</div><p>Pusat Informasi Regulasi · Katalog publik</p></div><div><strong>Navigasi</strong><a href="#topik">Topik Regulasi</a><a href="#katalog">Cari Regulasi</a><a href="#paket-akses">Paket Akses</a></div><div><strong>Informasi</strong><a href="#tentang">Tentang</a><a href="#konsultasi">Novara</a><small>Hanya metadata publik yang diekspor.</small></div></div><div class="footer-bottom page-container">© <span id="year-now"></span> Arah Regulasi · Informasi publik untuk referensi, bukan pengganti naskah resmi.</div></footer>
+<button type="button" id="novara-launcher" class="novara-launcher" aria-label="Tentang Novara" title="Novara"><img src="./assets/novara-avatar.png" alt="" width="50" height="50"></button>
+<div class="novara-panel" id="novara-panel" role="dialog" aria-modal="false" aria-labelledby="novara-title" hidden><div class="novara-panel-head"><span class="novara-mini"><img src="./assets/novara-avatar.png" alt="" width="32" height="32"></span><strong id="novara-title">Novara</strong><button type="button" id="novara-close" aria-label="Tutup jendela Novara">×</button></div><div class="novara-panel-body"><p>Halo! Saya Novara, Rekan Asisten Regulasi Anda.</p><p>Fitur konsultasi interaktif belum tersedia pada situs statis ini. Anda tetap dapat menelusuri regulasi dan cuplikan OCR melalui katalog.</p><a href="#katalog" id="novara-to-search" class="btn btn-primary btn-full">Jelajahi Regulasi →</a></div></div>
+</body>
+</html>
